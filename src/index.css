@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #BDFF00;
+  --color-brand-secondary: #050505;
+  --color-brand-accent: #FFFFFF;
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-[#050505] text-white antialiased font-sans uppercase;
+  }
+}
+
+.brutalist-grid {
+  @apply bg-white/10 gap-px grid;
+}
+
+.brutalist-card {
+  @apply bg-[#050505] p-6 transition-colors hover:bg-white/[0.03];
+}
+
+.mono-label {
+  @apply font-mono text-[10px] uppercase tracking-[0.3em] opacity-40 italic;
+}
+
+.large-title {
+  @apply text-5xl md:text-8xl font-black leading-[0.8] tracking-tighter uppercase;
+}
+
+.button-primary {
+  @apply w-full bg-white text-black py-4 font-black uppercase tracking-tighter hover:bg-brand-primary transition-colors text-sm;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 20s linear infinite;
+}
+
